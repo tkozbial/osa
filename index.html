@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.22.2335">
+<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.22.2349">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><meta name="theme-color" content="#161a22">
 <style>
 :root{--bg:#161a22;--fg:#e6e9ef;--card:#1f2530;--ac:#5aa2f0;--bd:#3a4352;--bad:#ef6b6b;--ok:#6fcf74;--ro:#283040;--badbg:#6b2323;--chk:#23395a;color-scheme:dark}
@@ -16,7 +16,7 @@ nav button.on{background:transparent!important;color:var(--ac)}
 .sec.on>*{animation:secIn .45s cubic-bezier(.2,.8,.2,1) backwards}.sec.on>*:nth-child(2){animation-delay:.07s}
 @keyframes secIn{from{opacity:0;transform:translateX(var(--dx,0)) translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#navind{transition:none}.sec.on>*{animation:none}}nav button:disabled{opacity:.45;cursor:default}
-main{padding:14px}main .card{max-width:1300px;box-sizing:border-box;margin-left:auto;margin-right:auto}main .card.wide{max-width:none}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
+main{padding:14px;overflow-x:clip}main .card{max-width:calc(1300px*max(1,var(--mz,1))/var(--mz,1));box-sizing:border-box;margin-left:auto;margin-right:auto}main .card.wide{max-width:none}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
 label{display:flex;flex-direction:column;font-size:11px;gap:2px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px;container-type:inline-size}
 .grp{display:grid;grid-template-columns:subgrid;row-gap:14px;position:relative}
 .grp::before{content:"";position:absolute;inset:-6px -4px;border:1.5px solid var(--ac);border-radius:6px;opacity:.6;pointer-events:none}
@@ -161,7 +161,7 @@ main .t table.zw td input.kp{width:calc(62px*var(--ts,1));padding:calc(3px*var(-
 main .t table.bil td,main .t table.bil th{padding:calc(7px*var(--ts,1)) calc(6px*var(--ts,1))}main .t table.bil :is(input,select){padding-left:calc(7px*var(--ts,1));padding-right:calc(7px*var(--ts,1))}
 main .t table.bil input{width:calc(54px*var(--ts,1))}main .t table.bil select{width:calc(88px*var(--ts,1))}
 main .t table.bil input.opis{width:calc(260px*var(--ts,1)*var(--tw,1))}main .t table.bil input:is(.uw,.kol){width:calc(150px*var(--ts,1)*var(--tw,1))}
-main .card.wide{padding-left:18px;padding-right:18px}main .card.wide .t:not(.zsel):not(.bt){max-height:max(380px,calc(100vh - 260px))}
+main .card.wide{padding-left:18px;padding-right:18px}main .card.wide .t:not(.zsel):not(.bt){max-height:max(380px,calc((100vh - 260px)/var(--mz,1)))}
 .tsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 16px;margin-top:10px}.tsc label:first-child{grid-column:1/-1;max-width:300px}
 </style></head><body>
 <div id="splash" onclick="splashEnd()"><div class="glow"></div><div class="wsp"></div><h1><span>O</span><span>S</span><span>A</span></h1><div class="bar"></div>
@@ -217,8 +217,8 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <div class="thm"><label><input type="radio" name="thm" value="dark" onchange="setTheme(this.value)"><i class="sw-d"></i>Ciemne (domyślne)</label>
 <label><input type="radio" name="thm" value="light" onchange="setTheme(this.value)"><i class="sw-l"></i>Jasne</label></div>
 <p class="hint">Wybór jest zapamiętywany w przeglądarce i obowiązuje we wszystkich modułach.</p></div>
-<div class="card"><h3>Wielkość tabel</h3>
-<p class="hint"><b>Dopasuj do ekranu</b> – program sam zmniejsza tabelę tak, aby mieściła się na szerokość okna bez dolnej belki przesuwnej (najwyżej do 60 %, żeby tekst był czytelny). <b>Stała skala</b> – tabela ma zawsze wybraną wielkość; gdy jest szersza niż okno, pojawia się belka przesuwna.</p>
+<div class="card"><h3>Wielkość modułów</h3>
+<p class="hint"><b>Stała skala</b> (50–150 %) – powiększa albo zmniejsza cały moduł: formularz, przyciski i tabele. Tabela szersza niż okno ma wtedy dolną belkę przesuwną. <b>Dopasuj do ekranu</b> – formularz w normalnej wielkości (100 %), a tabele program sam zmniejsza tak, aby mieściły się na szerokość okna (najwyżej do 60 %, żeby tekst był czytelny).</p>
 <div class="tsc" id="tsc"></div><p class="hint" id="tscr"></p></div>
 <div class="card"><h3>Aktualizacja programu</h3><p>Zainstalowana wersja: <b id="aver"></b></p>
 <div id="aupd" style="display:none"><p class="hint">Nową wersję programu wydawca przesyła jako plik <b>Obliczenia_elektryczne.html</b>. Zapisz go na dysku i wskaż poniżej – program zastąpi nim obecną wersję (poprzednia zostaje jako kopia) i uruchomi się ponownie. Projekty, licencja i ustawienia pozostają bez zmian.</p>
@@ -375,8 +375,9 @@ addEventListener('resize',()=>navInd(false));
 function setTheme(v){const l=v==='light';document.documentElement.classList.toggle('light',l);try{LS.theme=l?'light':'dark'}catch(e){}
  document.querySelectorAll('input[name=thm]').forEach(r=>r.checked=r.value==(l?'light':'dark'))}
 setTheme(LS.theme==='light'?'light':'dark');
-/* ---------- ustawienia: wielkość tabel, osobno dla każdego modułu ----------
-   TSC[moduł] = 'auto' (dopasowanie do szerokości okna) albo skala w % ; skala trafia do zmiennej CSS --ts na kontenerze tabeli (.t). */
+/* ---------- ustawienia: wielkość modułów, osobno dla każdego modułu ----------
+   TSC[moduł] = 'auto' (dopasowanie do szerokości okna) albo stała skala w %. Stała skala = CSS zoom całej sekcji modułu (--mz = ta sama wartość, do przeliczeń w CSS),
+   'auto' = sekcja 100 %, a zmienna --ts na kontenerze każdej tabeli (.t) dobrana do szerokości okna. */
 const TSM=['zas','nn','sz','sn','zw','bil','wt'],TSP=[50,60,70,75,80,85,90,100,110,125,150],TSMIN=.6;
 let TSC={};try{const x=JSON.parse(LS.tab_scale||'null');if(x&&typeof x=='object')TSM.forEach(m=>{if(TSP.includes(+x[m]))TSC[m]=+x[m]})}catch(e){}
 function tscUI(){const op=v=>[['auto','Dopasuj do ekranu'],...TSP.map(p=>[String(p),p+' %'])].map(([a,l])=>`<option value="${a}"${a==v?' selected':''}>${l}</option>`).join(''),val=m=>String(TSC[m]||'auto'),a=val(TSM[0]),same=TSM.every(m=>val(m)==a);
@@ -385,12 +386,12 @@ function tscScr(){$('tscr').textContent='Obecna wielkość okna programu: '+inne
 $('tsc').addEventListener('change',e=>{const m=e.target.dataset.m,v=e.target.value;if(!m||!v)return;(m=='*'?TSM:[m]).forEach(k=>{if(v=='auto')delete TSC[k];else TSC[k]=+v});try{LS.tab_scale=JSON.stringify(TSC)}catch(x){}tscUI()});
 /* dopasowanie jednej tabeli: w bilansie na zmianę skala i zwężanie pól tekstowych (Opis, Uwagi, Kolejność), w pozostałych tylko skala do TSMIN */
 function tabFit1(c,fix){const set=(s,w)=>{c.style.setProperty('--ts',s.toFixed(3));c.style.setProperty('--tw',w.toFixed(3))},ok=()=>c.scrollWidth<=c.clientWidth;
- if(fix){set(fix/100,1);return}set(1,1);if(ok()||!c.clientWidth)return;
+ set(1,1);if(fix||ok()||!c.clientWidth)return;
  /* największa wartość z [lo,hi], przy której tabela się mieści; null – nie mieści się nawet przy lo */
  const best=(lo,hi,f)=>{f(lo);if(!ok())return null;for(let i=0;i<6;i++){const m=(lo+hi)/2;f(m);if(ok())lo=m;else hi=m}f(lo);return lo};
  if(c.classList.contains('bt')){if(best(.85,1,s=>set(s,1))!=null||best(.65,1,w=>set(.85,w))!=null||best(.72,.85,s=>set(s,.65))!=null||best(.4,.65,w=>set(.72,w))!=null)return;best(TSMIN,.72,s=>set(s,.4))}
  else best(TSMIN,1,s=>set(s,1))}
-function tabFit(){if(!TSM.includes(curTab))return;if(curTab=='bil')$('bbox').innerHTML='';/* stare ramki zawyżałyby pomiar szerokości */document.querySelectorAll('#s-'+curTab+' .t').forEach(c=>{const x=c.scrollLeft;tabFit1(c,TSC[curTab]);if(x)c.scrollLeft=x});if(curTab=='bil')bilBoxes()}
+function tabFit(){if(!TSM.includes(curTab))return;if(curTab=='bil')$('bbox').innerHTML='';/* stare ramki zawyżałyby pomiar szerokości */const sc=$('s-'+curTab),z=(TSC[curTab]||100)/100;sc.style.zoom=z==1?'':z;sc.style.setProperty('--mz',z);document.querySelectorAll('#s-'+curTab+' .t').forEach(c=>{const x=c.scrollLeft;tabFit1(c,TSC[curTab]);if(x)c.scrollLeft=x});if(curTab=='bil')bilBoxes()}
 let tabRaf=0;const tabFitQ=()=>{if(!tabRaf)tabRaf=requestAnimationFrame(()=>{tabRaf=0;tabFit()})};
 addEventListener('resize',()=>{tscScr();tabFitQ()});
 /* zmiana zawartości tabel (nowe wiersze, kolumny, wyniki) → ponowne dopasowanie; ramki bilansu (#bbox) pomijane, bo rysuje je samo dopasowanie */
@@ -1580,15 +1581,17 @@ function bilShow(){bilFileUI();bilStat();$('bmain').style.display=BIL?'':'none';
  $('btab').innerHTML=BHEAD+'<tbody>'+body+'</tbody><tfoot>'+f1+'</tr>'+f2+'</tr></tfoot>';
  $('btab').querySelectorAll('select').forEach(dzCls);bilUpd()}
 /* ramki obszarów tabeli: kol. 1–5 (odbiór), 6–12 (tryb normalny), 14–21 (tryb pożarowy) – od górnego wiersza nagłówka do ostatniego odbioru */
-function bilBoxes(){const t=$('btab'),b=$('bbox'),u=t&&t.querySelector('tr.un');if(!u||!b)return;const wr=b.parentElement.getBoundingClientRect();if(!wr.width){b.innerHTML='';return}
- const cs=[...u.children],tb=t.tBodies[0],last=tb&&tb.rows.length&&tb.rows[0].cells.length>1?tb.rows[tb.rows.length-1]:u,top=t.tHead.rows[0].getBoundingClientRect().top-wr.top,bot=last.getBoundingClientRect().bottom-wr.top;
- b.innerHTML=[[1,5],[6,12],[13,21],[22,24]].map(([a,z])=>{const L=cs[a-1].getBoundingClientRect().left-wr.left,R=cs[z-1].getBoundingClientRect().right-wr.left;return`<div class="bbx" style="left:${L+1}px;top:${top+1}px;width:${R-L-2}px;height:${bot-top-2}px"></div>`}).join('')+bilLines(cs,t,wr,bot)}
+/* położenie elementu w jednostkach wnętrza sekcji – przy stałej skali modułu (zoom) getBoundingClientRect podaje piksele ekranu */
+function bRect(e){const p=$('bbox').parentElement,k=p.offsetWidth?p.getBoundingClientRect().width/p.offsetWidth:1,r=e.getBoundingClientRect();return{left:r.left/k,right:r.right/k,top:r.top/k,bottom:r.bottom/k,width:r.width/k}}
+function bilBoxes(){const t=$('btab'),b=$('bbox'),u=t&&t.querySelector('tr.un');if(!u||!b)return;const wr=bRect(b.parentElement);if(!wr.width){b.innerHTML='';return}
+ const cs=[...u.children],tb=t.tBodies[0],last=tb&&tb.rows.length&&tb.rows[0].cells.length>1?tb.rows[tb.rows.length-1]:u,top=bRect(t.tHead.rows[0]).top-wr.top,bot=bRect(last).bottom-wr.top;
+ b.innerHTML=[[1,5],[6,12],[13,21],[22,24]].map(([a,z])=>{const L=bRect(cs[a-1]).left-wr.left,R=bRect(cs[z-1]).right-wr.left;return`<div class="bbx" style="left:${L+1}px;top:${top+1}px;width:${R-L-2}px;height:${bot-top-2}px"></div>`}).join('')+bilLines(cs,t,wr,bot)}
 /* linie pomocnicze (cieńsze, kolor ramek): tryb normalny – pod napisem grupy i między Lato | Zima | Uwagi;
    tryb pożarowy – pod napisem grupy i; we wszystkich ramkach – pod wierszem jednostek; między Działanie | Pi | Lato | Zima | Kolejność */
-function bilLines(cs,t,wr,bot){const g=[...t.tHead.rows[0].querySelectorAll('th.gc[colspan]')];if(g.length<2)return'';const x=k=>cs[k-1].getBoundingClientRect().left-wr.left,xr=k=>cs[k-1].getBoundingClientRect().right-wr.left,
- uy=cs[0].getBoundingClientRect().bottom-wr.top,h=(L,R,y)=>`<div class="bln" style="left:${L+1}px;top:${y}px;width:${R-L-2}px;height:0;border-top-width:1px"></div>`,
+function bilLines(cs,t,wr,bot){const g=[...t.tHead.rows[0].querySelectorAll('th.gc[colspan]')];if(g.length<2)return'';const x=k=>bRect(cs[k-1]).left-wr.left,xr=k=>bRect(cs[k-1]).right-wr.left,
+ uy=bRect(cs[0]).bottom-wr.top,h=(L,R,y)=>`<div class="bln" style="left:${L+1}px;top:${y}px;width:${R-L-2}px;height:0;border-top-width:1px"></div>`,
  v=(k,y)=>`<div class="bln" style="left:${x(k)}px;top:${y}px;width:0;height:${bot-y-1}px;border-left-width:1px"></div>`,
- y1=g[0].getBoundingClientRect().bottom-wr.top,y2=g[1].getBoundingClientRect().bottom-wr.top;
+ y1=bRect(g[0]).bottom-wr.top,y2=bRect(g[1]).bottom-wr.top;
  return h(x(6),xr(12),y1)+[9,12].map(k=>v(k,y1)).join('')+h(x(13),xr(21),y2)+[[1,5],[6,12],[13,21],[22,24]].map(([a,z])=>h(x(a),xr(z),uy)).join('')+[14,15,18,21].map(k=>v(k,y2)).join('')}
 addEventListener('resize',()=>{if(curTab=='bil')bilBoxes()});
 function bilUpd(){if(!BIL)return;const c=bilCalc(BD),f=(v,d)=>typeof v=='number'?fm(v,d):v,pc=v=>typeof v=='number'?fm(v*100,1)+' %':v,T=(id,v)=>{const e=$(id);if(e)e.textContent=v};
