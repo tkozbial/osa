@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.21.2357">
+<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.22.2335">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><meta name="theme-color" content="#161a22">
 <style>
 :root{--bg:#161a22;--fg:#e6e9ef;--card:#1f2530;--ac:#5aa2f0;--bd:#3a4352;--bad:#ef6b6b;--ok:#6fcf74;--ro:#283040;--badbg:#6b2323;--chk:#23395a;color-scheme:dark}
@@ -16,7 +16,7 @@ nav button.on{background:transparent!important;color:var(--ac)}
 .sec.on>*{animation:secIn .45s cubic-bezier(.2,.8,.2,1) backwards}.sec.on>*:nth-child(2){animation-delay:.07s}
 @keyframes secIn{from{opacity:0;transform:translateX(var(--dx,0)) translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#navind{transition:none}.sec.on>*{animation:none}}nav button:disabled{opacity:.45;cursor:default}
-main{padding:14px;max-width:1300px;margin:auto}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
+main{padding:14px}main .card{max-width:1300px;box-sizing:border-box;margin-left:auto;margin-right:auto}main .card.wide{max-width:none}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
 label{display:flex;flex-direction:column;font-size:11px;gap:2px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 10px;container-type:inline-size}
 .grp{display:grid;grid-template-columns:subgrid;row-gap:14px;position:relative}
 .grp::before{content:"";position:absolute;inset:-6px -4px;border:1.5px solid var(--ac);border-radius:6px;opacity:.6;pointer-events:none}
@@ -32,7 +32,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--ro)}tr.sel{outline:2px s
 td.cb,th.cb{text-align:left;user-select:none}td.cb input,th.cb input{margin:0 6px 0 0;vertical-align:middle;cursor:pointer}
 .zinfo{font-size:12px;font-weight:600;padding-bottom:6px}.hint{font-size:11px;opacity:.75;margin:6px 0}
 .copy{font-size:13px;line-height:1.5;opacity:.85}.copy p{margin:0 0 10px}.copy p:last-child{margin:0}
-#bmain .t.bt{max-height:none}table.bil th.gc{text-align:center}.bwrap{position:relative;width:max-content;min-width:100%}.bbx{position:absolute;border:2px solid var(--bbox);border-radius:6px;pointer-events:none;z-index:3}.bln{position:absolute;border:0 solid var(--bbox);pointer-events:none;z-index:3}table.bil th,table.bil td{white-space:nowrap}table.bil td.n{text-align:right}table.bil td.c{text-align:center}
+#bmain .t.bt{max-height:none}table.bil th.gc{text-align:center}.bwrap{position:relative;width:max-content;min-width:100%}.bbx{position:absolute;box-sizing:border-box;border:2px solid var(--bbox);border-radius:6px;pointer-events:none;z-index:3}.bln{position:absolute;border:0 solid var(--bbox);pointer-events:none;z-index:3}table.bil th,table.bil td{white-space:nowrap}table.bil td.n{text-align:right}table.bil td.c{text-align:center}
 table.bil input,table.bil select{box-sizing:border-box;margin:0;width:66px}table.bil select{width:100px}
 table.bil input.opis{width:260px}table.bil input.uw,table.bil input.kol{width:150px}
 table.bil tr.un th{font-weight:400;opacity:.7}table.bil tfoot td{font-weight:600}
@@ -151,6 +151,18 @@ html.light .brand svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.25))}
 .updbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:12px;align-items:center;padding:10px 14px 10px 18px;border-radius:14px;
  background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .updbar .b{margin:0;white-space:nowrap}.updbar span{white-space:nowrap}
+/* ---------- skala tabel (Ustawienia → Wielkość tabel): --ts = skala, --tw = szerokość pól tekstowych bilansu; ustawia tabFit() ---------- */
+main .t table{font-size:calc(13px*var(--ts,1))}main .t th{font-size:calc(11.5px*var(--ts,1))}
+main .t td,main .t th{padding:calc(7px*var(--ts,1)) calc(10px*var(--ts,1))}main .t table.bat td,main .t table.bat th{padding:calc(3px*var(--ts,1)) calc(10px*var(--ts,1))}
+main .t table:not(.bil):not(.bat) th:not(.cb){white-space:normal;vertical-align:bottom}main .t #wtt td,main .t #wtt th{padding:calc(3px*var(--ts,1)) calc(5px*var(--ts,1))}
+main .t table :is(td,th) :is(input,select){font-size:inherit;padding:calc(9px*var(--ts,1)) calc(11px*var(--ts,1));border-radius:calc(12px*var(--ts,1))}
+main .t table input[type=checkbox]{width:calc(18px*var(--ts,1));height:calc(18px*var(--ts,1))}main .t :is(td,th).cb input{margin-right:calc(6px*var(--ts,1))}
+main .t table.zw td input.kp{width:calc(62px*var(--ts,1));padding:calc(3px*var(--ts,1)) calc(6px*var(--ts,1));font-size:calc(12px*var(--ts,1))}
+main .t table.bil td,main .t table.bil th{padding:calc(7px*var(--ts,1)) calc(6px*var(--ts,1))}main .t table.bil :is(input,select){padding-left:calc(7px*var(--ts,1));padding-right:calc(7px*var(--ts,1))}
+main .t table.bil input{width:calc(54px*var(--ts,1))}main .t table.bil select{width:calc(88px*var(--ts,1))}
+main .t table.bil input.opis{width:calc(260px*var(--ts,1)*var(--tw,1))}main .t table.bil input:is(.uw,.kol){width:calc(150px*var(--ts,1)*var(--tw,1))}
+main .card.wide{padding-left:18px;padding-right:18px}main .card.wide .t:not(.zsel):not(.bt){max-height:max(380px,calc(100vh - 260px))}
+.tsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 16px;margin-top:10px}.tsc label:first-child{grid-column:1/-1;max-width:300px}
 </style></head><body>
 <div id="splash" onclick="splashEnd()"><div class="glow"></div><div class="wsp"></div><h1><span>O</span><span>S</span><span>A</span></h1><div class="bar"></div>
 <p><b>O</b>bliczenia · <b>S</b>zybkość decyzji · <b>A</b>naliza</p><p class="sub2">Obliczenia elektryczne – instalacje nn, SN, zwarcia</p><div class="skip">kliknij lub naciśnij klawisz, aby pominąć</div></div>
@@ -205,6 +217,9 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <div class="thm"><label><input type="radio" name="thm" value="dark" onchange="setTheme(this.value)"><i class="sw-d"></i>Ciemne (domyślne)</label>
 <label><input type="radio" name="thm" value="light" onchange="setTheme(this.value)"><i class="sw-l"></i>Jasne</label></div>
 <p class="hint">Wybór jest zapamiętywany w przeglądarce i obowiązuje we wszystkich modułach.</p></div>
+<div class="card"><h3>Wielkość tabel</h3>
+<p class="hint"><b>Dopasuj do ekranu</b> – program sam zmniejsza tabelę tak, aby mieściła się na szerokość okna bez dolnej belki przesuwnej (najwyżej do 60 %, żeby tekst był czytelny). <b>Stała skala</b> – tabela ma zawsze wybraną wielkość; gdy jest szersza niż okno, pojawia się belka przesuwna.</p>
+<div class="tsc" id="tsc"></div><p class="hint" id="tscr"></p></div>
 <div class="card"><h3>Aktualizacja programu</h3><p>Zainstalowana wersja: <b id="aver"></b></p>
 <div id="aupd" style="display:none"><p class="hint">Nową wersję programu wydawca przesyła jako plik <b>Obliczenia_elektryczne.html</b>. Zapisz go na dysku i wskaż poniżej – program zastąpi nim obecną wersję (poprzednia zostaje jako kopia) i uruchomi się ponownie. Projekty, licencja i ustawienia pozostają bez zmian.</p>
 <button class="b" onclick="$('upf').click()">Wybierz plik aktualizacji…</button><input type="file" id="upf" accept=".html,.htm" hidden></div>
@@ -232,7 +247,7 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <section class="sec" id="s-nn">
 <div class="card"><h3 class="hst">Dobór kabli nn<span id="st" class="st"></span><button type="button" class="b fsave" id="fs-nn" onclick="pjSave('nn')">Zapisz do pliku</button></h3><div id="form"></div>
 <button class="b" onclick="add()">Dopisz połączenie</button><button class="b" id="bsave" onclick="saveCh()">Zapisz zmiany</button><button class="b s" onclick="newRec()">Nowe połączenie (czyść)</button><button class="b s" onclick="helpOpen(0)">Pomoc</button><button type="button" class="b s" onclick="fireOpen()">Pomoc – dobór klasy</button></div>
-<div class="card" id="zest" style="display:none"><h3>Zestawienie</h3>
+<div class="card wide" id="zest" style="display:none"><h3>Zestawienie</h3>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (Zasilanie / Odbiór, * = fragment)<input id="q" oninput="drawZ()"></label><span class="zinfo" id="zi"></span></div>
 <p class="hint">Kliknij wiersz, aby go edytować. Pole wyboru przy „Lp.” (albo Ctrl+klik) zaznacza pozycję, Shift+klik – zakres; pole w nagłówku „Lp.” zaznacza / odznacza wszystkie widoczne.</p>
 <div class="t"><table id="tb"></table></div>
@@ -242,7 +257,7 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <section class="sec" id="s-sz">
 <div class="card"><h3 class="hst">Szynoprzewody<span id="bst" class="st"></span><button type="button" class="b fsave" id="fs-sz" onclick="pjSave('sz')">Zapisz do pliku</button></h3><div id="bform"></div>
 <button class="b" onclick="badd()">Dopisz szynoprzewód</button><button class="b" id="bbsave" onclick="bsaveCh()">Zapisz zmiany</button><button class="b s" onclick="bnew()">Nowy szynoprzewód (czyść)</button><button class="b s" onclick="bhelp()">Pomoc</button></div>
-<div class="card" id="bzest" style="display:none"><h3>Zestawienie</h3>
+<div class="card wide" id="bzest" style="display:none"><h3>Zestawienie</h3>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (Zasilanie / Odbiór, * = fragment)<input id="bq" oninput="bdrawZ()"></label><span class="zinfo" id="bzi"></span></div>
 <p class="hint">Kliknij wiersz, aby go edytować. Pole wyboru przy „Lp.” (albo Ctrl+klik) zaznacza pozycję, Shift+klik – zakres; pole w nagłówku „Lp.” zaznacza / odznacza wszystkie widoczne.</p>
 <div class="t"><table id="btb"></table></div>
@@ -252,7 +267,7 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <section class="sec" id="s-sn">
 <div class="card"><h3 class="hst">Dobór kabli SN<span id="qst" class="st"></span><button type="button" class="b fsave" id="fs-sn" onclick="pjSave('sn')">Zapisz do pliku</button></h3><div id="qform"></div>
 <button class="b" onclick="qadd()">Dopisz kabel</button><button class="b" id="qbsave" onclick="qsaveCh()">Zapisz zmiany</button><button class="b s" onclick="qnew()">Nowy kabel (czyść)</button><button class="b s" onclick="qhelp()">Pomoc</button></div>
-<div class="card" id="qzest" style="display:none"><h3>Zestawienie</h3>
+<div class="card wide" id="qzest" style="display:none"><h3>Zestawienie</h3>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (Zasilanie / Odbiór, * = fragment)<input id="qq" oninput="qdrawZ()"></label><span class="zinfo" id="qzi"></span></div>
 <p class="hint">Kliknij wiersz, aby go edytować. Pole wyboru przy „Lp.” (albo Ctrl+klik) zaznacza pozycję, Shift+klik – zakres; pole w nagłówku „Lp.” zaznacza / odznacza wszystkie widoczne.</p>
 <div class="t"><table id="qtb"></table></div>
@@ -261,20 +276,20 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <section class="sec" id="s-zw">
 <div class="card"><h3 class="hst">Obliczenia zwarciowe<span id="wst" class="st"></span><button type="button" class="b fsave" id="fs-zw" onclick="pjSave('zw')">Zapisz do pliku</button></h3><div id="wform"></div>
 <p class="hint">Bez transformatora i generatora źródłem jest SEE (albo wybrany kabel SN) – impedancja SEE po stronie nn, a kolejne impedancje to zaznaczone kable i szynoprzewody. Łańcuch obwodu buduje się po polach Zasilanie → Odbiór aż do źródła.</p></div>
-<div class="card"><h3>Obwody kablowe nn<span class="zinfo" id="wki" style="margin-left:12px"></span></h3>
+<div class="card wide"><h3>Obwody kablowe nn<span class="zinfo" id="wki" style="margin-left:12px"></span></h3>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (Zasilanie / Odbiór, * = fragment)<input id="wkq" oninput="ZWK.draw()"></label></div>
 <p class="hint">Kliknij wiersz, aby zaznaczyć / odznaczyć obwód (Shift+klik – zakres); pole w nagłówku „Lp.” zaznacza / odznacza wszystkie widoczne.</p>
 <div class="t zsel"><table id="wkt"></table></div></div>
-<div class="card"><h3>Szynoprzewody<span class="zinfo" id="wbi" style="margin-left:12px"></span></h3>
+<div class="card wide"><h3>Szynoprzewody<span class="zinfo" id="wbi" style="margin-left:12px"></span></h3>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (Zasilanie / Odbiór, * = fragment)<input id="wbq" oninput="ZWS.draw()"></label></div>
 <div class="t zsel"><table id="wbt"></table></div></div>
-<div class="card"><h3>Program obliczeń</h3>
+<div class="card wide"><h3>Program obliczeń</h3>
 <button class="b" onclick="zadd()">Dopisz obliczenia</button><button class="b" onclick="zsaveCh()">Zapisz zmiany</button><button class="b s" onclick="znew()">Nowe obliczenia (czyść)</button>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px"><label>Szukaj<input id="wpq" oninput="ZWP.draw()"></label><span class="zinfo" id="wpi"></span></div>
 <p class="hint">Kliknij wiersz, aby wczytać pozycję do edycji. Każda pozycja to osobne obliczenia (miejsce zwarcia = wybrana grupa obwodów).</p>
 <div class="t"><table id="wpt"></table></div>
 <button class="b r" onclick="zdel()">Usuń zaznaczone</button></div>
-<div class="card"><h3>Wyniki – zwarcia i ochrona przeciwporażeniowa</h3>
+<div class="card wide"><h3>Wyniki – zwarcia i ochrona przeciwporażeniowa</h3>
 <div class="chips" id="wcols"></div><div id="wres"></div>
 <p class="hint">kprod – krotność prądu Ir zapewniająca samoczynne wyłączenie (odczyt z charakterystyki / tabeli producenta zabezpieczenia), wpisywana w tabeli; Zmax = 230/(kprod·Ir), warunek Zmax ≥ Zpz.</p></div>
 </section>
@@ -291,7 +306,7 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <div class="bbx1"><div class="g"><label>P [kW]<input id="bm_p"></label><label>Opis mocy P<input id="bm_popis" placeholder="np. moc czynna transformatora 1600 kVA"></label></div></div></div>
 <datalist id="bzl"></datalist>
 <button class="b" onclick="bilRefresh(true)">Pobierz odbiory z list połączeń</button></div>
-<div class="card"><h4>Tabela bilansu <span class="zinfo" id="bcnt" style="margin-left:10px"></span></h4>
+<div class="card wide"><h4>Tabela bilansu <span class="zinfo" id="bcnt" style="margin-left:10px"></span></h4>
 <div class="t bt"><div class="bwrap"><table class="bil" id="btab"></table><div id="bbox"></div></div></div>
 <p class="hint">Odbiór, Opis, Pi i cos φ są przepisywane z modułów „Dobór kabli nn” i „Szynoprzewody” (połączenia z polem Zasilanie równym nazwie źródła). Pozostałe kolumny uzupełnia użytkownik. Działanie: BRAK – brak wykonywania czynności w czasie pożaru; REG. – regulacja mocy odbiorów; WYŁ – zdalne wyłączenie (zrzut) odbioru poprzez aparat elektryczny.</p></div>
 <div class="card"><h4>Dobór baterii kondensatorowej dla stanu pracy normalnej</h4>
@@ -315,11 +330,11 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <label class="w2">Lokalizacja / komentarz<input id="wt_lok" placeholder="np. parter, korytarz" autocomplete="off"></label></div>
 <button class="b" onclick="wtAdd()">Dodaj trasę</button><button class="b" id="wtbsave" onclick="wtSaveCh()">Zapisz zmiany</button><button class="b s" onclick="wtNew()">Nowa trasa (czyść)</button><button class="b s" onclick="wtMove(-1)">↑ W górę</button><button class="b s" onclick="wtMove(1)">↓ W dół</button><button class="b r" onclick="wtDel()">Usuń trasę</button>
 <p class="hint">Krotność – liczba koryt / drabinek tej szerokości ułożonych obok siebie (np. 2 × 300 mm = 600 mm). Kolejność tras na liście = kolejność w przebiegu obwodu.</p></div>
-<div class="card"><h3>Trasy kablowe<span class="zinfo" id="wtti" style="margin-left:12px"></span></h3>
+<div class="card wide"><h3>Trasy kablowe<span class="zinfo" id="wtti" style="margin-left:12px"></span></h3>
 <p class="hint">Kliknij wiersz, aby wybrać trasę (edycja i przypisywanie kabli). Wypełnienie = suma średnic zewnętrznych kabli / szerokość trasy (kable w jednej warstwie).</p>
 <div class="t"><table id="wtt"></table></div>
 <button class="b r" onclick="wtDelAll()">Usuń wszystkie trasy</button></div>
-<div class="card"><div class="wtas"><div class="wtam"><h3>Przypisanie kabli do trasy<span id="wtsel" class="st" style="margin-left:14px;font-size:16px"></span></h3>
+<div class="card wide"><div class="wtas"><div class="wtam"><h3>Przypisanie kabli do trasy<span id="wtsel" class="st" style="margin-left:14px;font-size:16px"></span></h3>
 <div id="wtsum" class="zinfo"></div>
 <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>Szukaj (oznaczenie / odbiór / zapis kabla, * = fragment)<input id="wtq" oninput="wtDrawC()"></label>
 <label>Pokaż<select id="wtf" onchange="wtDrawC()"><option value="">wszystkie kable</option><option value="in">przypisane do wybranej trasy</option><option value="free">bez żadnej trasy</option></select></label>
@@ -353,13 +368,34 @@ function navInd(anim){const b=document.querySelector('nav button.on'),i=$('navin
  if(!anim){i.offsetWidth;i.style.transition=''}}
 function go(t){const ix=k=>tabs.findIndex(x=>x[0]==k),dir=curTab==null||curTab==t?0:(ix(t)>ix(curTab)?1:-1);
  document.querySelectorAll('.sec').forEach(s=>{const on=s.id=='s-'+t;if(on&&curTab!=t){s.style.setProperty('--dx',dir*28+'px');s.classList.remove('on');s.offsetWidth}s.classList.toggle('on',on)});
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));navInd(curTab!=null);curTab=t;if(t=='zw'&&typeof zwShow=='function')zwShow();if(t=='bil'&&typeof bilShow=='function')bilShow();if(t=='wt'&&typeof wtShow=='function')wtShow()}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));navInd(curTab!=null);curTab=t;if(t=='zw'&&typeof zwShow=='function')zwShow();if(t=='bil'&&typeof bilShow=='function')bilShow();if(t=='wt'&&typeof wtShow=='function')wtShow();tabFit()}
 $('nav').innerHTML='<span id="navind"></span>'+tabs.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
 addEventListener('resize',()=>navInd(false));
 /* ---------- ustawienia: tło aplikacji (ciemne / jasne) ---------- */
 function setTheme(v){const l=v==='light';document.documentElement.classList.toggle('light',l);try{LS.theme=l?'light':'dark'}catch(e){}
  document.querySelectorAll('input[name=thm]').forEach(r=>r.checked=r.value==(l?'light':'dark'))}
 setTheme(LS.theme==='light'?'light':'dark');
+/* ---------- ustawienia: wielkość tabel, osobno dla każdego modułu ----------
+   TSC[moduł] = 'auto' (dopasowanie do szerokości okna) albo skala w % ; skala trafia do zmiennej CSS --ts na kontenerze tabeli (.t). */
+const TSM=['zas','nn','sz','sn','zw','bil','wt'],TSP=[50,60,70,75,80,85,90,100,110,125,150],TSMIN=.6;
+let TSC={};try{const x=JSON.parse(LS.tab_scale||'null');if(x&&typeof x=='object')TSM.forEach(m=>{if(TSP.includes(+x[m]))TSC[m]=+x[m]})}catch(e){}
+function tscUI(){const op=v=>[['auto','Dopasuj do ekranu'],...TSP.map(p=>[String(p),p+' %'])].map(([a,l])=>`<option value="${a}"${a==v?' selected':''}>${l}</option>`).join(''),val=m=>String(TSC[m]||'auto'),a=val(TSM[0]),same=TSM.every(m=>val(m)==a);
+ $('tsc').innerHTML=`<label>Wszystkie moduły<select data-m="*">${same?'':'<option value="" selected>różne ustawienia</option>'}${op(same?a:'')}</select></label>`+TSM.map(m=>`<label>${tabs.find(t=>t[0]==m)[1]}<select data-m="${m}">${op(val(m))}</select></label>`).join('');tscScr()}
+function tscScr(){$('tscr').textContent='Obecna wielkość okna programu: '+innerWidth+' × '+innerHeight+' px. Wybór jest zapamiętywany w przeglądarce.'}
+$('tsc').addEventListener('change',e=>{const m=e.target.dataset.m,v=e.target.value;if(!m||!v)return;(m=='*'?TSM:[m]).forEach(k=>{if(v=='auto')delete TSC[k];else TSC[k]=+v});try{LS.tab_scale=JSON.stringify(TSC)}catch(x){}tscUI()});
+/* dopasowanie jednej tabeli: w bilansie na zmianę skala i zwężanie pól tekstowych (Opis, Uwagi, Kolejność), w pozostałych tylko skala do TSMIN */
+function tabFit1(c,fix){const set=(s,w)=>{c.style.setProperty('--ts',s.toFixed(3));c.style.setProperty('--tw',w.toFixed(3))},ok=()=>c.scrollWidth<=c.clientWidth;
+ if(fix){set(fix/100,1);return}set(1,1);if(ok()||!c.clientWidth)return;
+ /* największa wartość z [lo,hi], przy której tabela się mieści; null – nie mieści się nawet przy lo */
+ const best=(lo,hi,f)=>{f(lo);if(!ok())return null;for(let i=0;i<6;i++){const m=(lo+hi)/2;f(m);if(ok())lo=m;else hi=m}f(lo);return lo};
+ if(c.classList.contains('bt')){if(best(.85,1,s=>set(s,1))!=null||best(.65,1,w=>set(.85,w))!=null||best(.72,.85,s=>set(s,.65))!=null||best(.4,.65,w=>set(.72,w))!=null)return;best(TSMIN,.72,s=>set(s,.4))}
+ else best(TSMIN,1,s=>set(s,1))}
+function tabFit(){if(!TSM.includes(curTab))return;if(curTab=='bil')$('bbox').innerHTML='';/* stare ramki zawyżałyby pomiar szerokości */document.querySelectorAll('#s-'+curTab+' .t').forEach(c=>{const x=c.scrollLeft;tabFit1(c,TSC[curTab]);if(x)c.scrollLeft=x});if(curTab=='bil')bilBoxes()}
+let tabRaf=0;const tabFitQ=()=>{if(!tabRaf)tabRaf=requestAnimationFrame(()=>{tabRaf=0;tabFit()})};
+addEventListener('resize',()=>{tscScr();tabFitQ()});
+/* zmiana zawartości tabel (nowe wiersze, kolumny, wyniki) → ponowne dopasowanie; ramki bilansu (#bbox) pomijane, bo rysuje je samo dopasowanie */
+new MutationObserver(L=>{if(L.some(m=>m.target.id!='bbox'&&m.target.closest&&m.target.closest('.t,#wres,#bmain')))tabFitQ()}).observe(document.querySelector('main'),{childList:true,subtree:true});
+tscUI();
 /* ---------- licencja ---------- */
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const today=()=>new Date().toISOString().slice(0,10);
