@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.27.0021">
+<title>OSA – Obliczenia elektryczne</title><meta name="osa-version" content="2026.12.27.0045">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><meta name="theme-color" content="#161a22">
 <style>
 :root{--bg:#161a22;--fg:#e6e9ef;--card:#1f2530;--ac:#5aa2f0;--bd:#3a4352;--bad:#ef6b6b;--ok:#6fcf74;--ro:#283040;--badbg:#6b2323;--chk:#23395a;color-scheme:dark}
@@ -75,10 +75,10 @@ main .grp{row-gap:16px}main .grp::before{inset:-7px -4px;border-radius:14px;opac
 :is(main,.modal) label{font-size:11.5px;color:var(--glab);gap:6px}
 :is(main,.modal) input,:is(main,.modal) select,:is(main,.modal) textarea{background:var(--gin);border:1px solid var(--gline);border-radius:12px;padding:9px 11px;transition:border-color .15s,box-shadow .15s,background .15s}
 :is(main,.modal) input:hover,:is(main,.modal) select:hover{border-color:var(--ghi)}
-:is(main,.modal) input:focus,:is(main,.modal) select:focus{outline:none;border-color:rgba(150,130,255,.7);box-shadow:0 0 0 4px rgba(124,92,255,.22)}
+:is(main,.modal) input:focus,:is(main,.modal) select:focus{outline:none;border-color:rgb(var(--acf)/.7);box-shadow:0 0 0 4px rgb(var(--ach)/.22)}
 :is(main,.modal) input[readonly]{background:var(--gro);border-color:transparent;font-weight:600}
 :is(main,.modal) select option{background:var(--gopt);color:var(--fg)}
-:is(main,.modal) input[type=checkbox]{accent-color:#8b74ff;width:18px;height:18px}
+:is(main,.modal) input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px}
 :is(main,.modal) .bad{background:rgba(239,90,90,.20)!important;border-color:rgba(239,90,90,.55)!important;color:var(--bad)}
 :is(main,.modal) button.b{border-radius:999px;padding:10px 20px;margin:18px 8px 0 0;font-weight:600;background:var(--gpri);color:var(--gprt);box-shadow:0 6px 20px var(--gsh);transition:transform .12s,opacity .12s}
 :is(main,.modal) button.b:hover:not(:disabled){transform:translateY(-1px)}
@@ -87,34 +87,46 @@ main .grp{row-gap:16px}main .grp::before{inset:-7px -4px;border-radius:14px;opac
 :is(main,.modal) .t{border:1px solid var(--gline);border-radius:16px;max-height:380px}
 :is(main,.modal) td,:is(main,.modal) th{border:0;border-bottom:1px solid var(--gline);padding:7px 10px}
 :is(main,.modal) th{background:var(--gopt);font-weight:600;font-size:11.5px;color:var(--glab)}
-:is(main,.modal) tbody tr:hover{background:rgba(255,255,255,.06)}:is(main,.modal) tbody tr.chk{background:rgba(124,92,255,.20)}:is(main,.modal) tr.sel{outline:2px solid rgba(150,130,255,.8);outline-offset:-2px}
+:is(main,.modal) tbody tr:hover{background:rgba(255,255,255,.06)}:is(main,.modal) tbody tr.chk{background:rgb(var(--ach)/.20)}:is(main,.modal) tr.sel{outline:2px solid rgb(var(--acf)/.8);outline-offset:-2px}
 /* ---------- motyw jasny (Ustawienia → Tło aplikacji; klasa „light” na <html>) – zmienia tylko kolory, układ bez zmian ---------- */
-:root{--warn:#ffe9a8;--errh:#ffd0d0;--bbox:#7f8cff}
-html.light{color-scheme:light;--bg:#eef1f6;--fg:#1b2230;--card:#ffffff;--ac:#4a6cf7;--bd:#c3ccda;--bad:#c62828;--ok:#2e7d32;--ro:#eef2f7;--badbg:#fde8e8;--chk:#e3e9ff;--warn:#9a6200;--errh:#c62828;--bbox:#3f46c8}
+:root{--acf:150 130 255;--ach:124 92 255;--acc:#8b74ff;--warn:#ffe9a8;--errh:#ffd0d0;--bbox:#7f8cff}
+html.light{color-scheme:light;--acf:74 108 247;--ach:74 108 247;--acc:#4a6cf7;--ink:30 45 80;--hd:#9a6200;--bg:#eef1f6;--fg:#1b2230;--card:#ffffff;--ac:#4a6cf7;--bd:#c3ccda;--bad:#c62828;--ok:#2e7d32;--ro:#eef2f7;--badbg:#fde8e8;--chk:#e3e9ff;--warn:#9a6200;--errh:#c62828;--bbox:#3f46c8}
 html.light body{--gbase:#e8ecf3;--gb1:rgba(124,92,255,.14);--gb2:rgba(0,160,255,.12);--gb3:rgba(255,166,64,.12);--gcard:rgba(255,255,255,.88);--gcard2:rgba(255,255,255,.72);
- --gline:rgba(30,45,80,.16);--ghi:rgba(255,255,255,.95);--gin:#ffffff;--gro:rgba(30,45,80,.04);--glab:#4a5568;--gpri:#1b2230;--gprt:#ffffff;--gsh:rgba(30,45,80,.13);--gopt:#f4f6fa}
+ --gline:rgb(var(--ink)/.16);--ghi:rgba(255,255,255,.95);--gin:#ffffff;--gro:rgb(var(--ink)/.04);--glab:#4a5568;--gpri:#1b2230;--gprt:#ffffff;--gsh:rgb(var(--ink)/.13);--gopt:#f4f6fa}
 html.light body header{background:rgba(255,255,255,.72)}
 html.light :is(main,.modal) .card{box-shadow:inset 0 1px 0 var(--ghi),0 14px 40px var(--gsh)}
-html.light :is(main,.modal) h4,html.light :is(#bform,#form,#qform,#wform) h4{color:#9a6200}
-html.light :is(main,.modal) input,html.light :is(main,.modal) select,html.light :is(main,.modal) textarea{border-color:rgba(30,45,80,.24)}
-html.light :is(main,.modal) input:hover,html.light :is(main,.modal) select:hover{border-color:rgba(30,45,80,.42)}
-html.light :is(main,.modal) input:focus,html.light :is(main,.modal) select:focus{border-color:rgba(74,108,247,.8);box-shadow:0 0 0 4px rgba(74,108,247,.18)}
-html.light :is(main,.modal) input[readonly]{background:rgba(30,45,80,.075);border-color:transparent;color:#111827}
-html.light :is(main,.modal) input[type=checkbox],html.light :is(main,.modal) input[type=radio]{accent-color:#4a6cf7}
+html.light :is(main,.modal) h4,html.light :is(#bform,#form,#qform,#wform) h4{color:var(--hd)}
+html.light :is(main,.modal) input,html.light :is(main,.modal) select,html.light :is(main,.modal) textarea{border-color:rgb(var(--ink)/.24)}
+html.light :is(main,.modal) input:hover,html.light :is(main,.modal) select:hover{border-color:rgb(var(--ink)/.42)}
+html.light :is(main,.modal) input:focus,html.light :is(main,.modal) select:focus{border-color:rgb(var(--acf)/.8);box-shadow:0 0 0 4px rgb(var(--acf)/.18)}
+html.light :is(main,.modal) input[readonly]{background:rgb(var(--ink)/.075);border-color:transparent;color:#111827}
+html.light :is(main,.modal) input[type=checkbox],html.light :is(main,.modal) input[type=radio]{accent-color:var(--acc)}
 html.light :is(main,.modal) .bad{background:rgba(220,40,40,.10)!important;border-color:rgba(198,40,40,.55)!important;color:var(--bad)}
 html.light :is(main,.modal) button.b.r{background:#d64545}
-html.light :is(main,.modal) tbody tr:hover{background:rgba(30,45,80,.05)}html.light :is(main,.modal) tbody tr.chk{background:rgba(74,108,247,.14)}html.light :is(main,.modal) tr.sel{outline-color:rgba(74,108,247,.85)}
+html.light :is(main,.modal) tbody tr:hover{background:rgb(var(--ink)/.05)}html.light :is(main,.modal) tbody tr.chk{background:rgb(var(--acf)/.14)}html.light :is(main,.modal) tr.sel{outline-color:rgb(var(--acf)/.85)}
 html.light .modal{background:rgba(20,30,50,.28)}
 html.light .hst .fsave.dirty::after{background:#e0a000;box-shadow:0 0 6px #e0a000}
 html.light .brand svg{filter:drop-shadow(0 0 3px rgba(0,0,0,.25))}
+/* ---------- dodatkowe motywy: navy, green (ciemne), sand (jasny – razem z klasą „light”) – tylko kolory ---------- */
+html.navy{--bg:#0d1a30;--fg:#e4ecf8;--card:#13233f;--ac:#4fa3ff;--bd:#2c426a;--ro:#1a2d4e;--chk:#1b3b6b;--bbox:#5b9dff;--acf:110 170 255;--ach:50 125 255;--acc:#4a90ff}
+html.navy body{--gbase:#061226;--gb1:rgba(30,100,255,.42);--gb2:rgba(0,170,255,.24);--gb3:rgba(70,110,255,.24);--gline:rgba(150,190,255,.17);--glab:rgba(215,228,250,.68);--gpri:#eaf2ff;--gprt:#0a1a36;--gopt:#0f1e38}
+html.green{--bg:#10201b;--fg:#e4f0ea;--card:#162c25;--ac:#3cc79a;--bd:#2c4b40;--ro:#1c362e;--chk:#1a4a3a;--bbox:#3fb892;--acf:80 205 165;--ach:20 165 120;--acc:#2fb98c}
+html.green body{--gbase:#06140f;--gb1:rgba(0,170,115,.34);--gb2:rgba(60,200,160,.18);--gb3:rgba(190,200,60,.14);--gline:rgba(160,230,200,.16);--glab:rgba(215,238,227,.66);--gpri:#e9f7f0;--gprt:#07201a;--gopt:#12241e}
+html.red{--bg:#241015;--fg:#f6e8ea;--card:#30161d;--ac:#f0697f;--bd:#5a2c37;--ro:#3a1c24;--chk:#5c2230;--bad:#ffb38a;--badbg:#7a3410;--bbox:#e8778a;--acf:245 125 145;--ach:225 50 80;--acc:#e0506a}
+html.red body{--gbase:#17070b;--gb1:rgba(220,30,65,.36);--gb2:rgba(255,90,80,.18);--gb3:rgba(150,20,90,.26);--gline:rgba(255,180,190,.17);--glab:rgba(246,224,228,.68);--gpri:#fdeef0;--gprt:#33101a;--gopt:#28121a}
+/* tło jest czerwone, więc błędy wyróżnia pomarańcz */
+html.red :is(main,.modal) .bad{background:rgba(255,140,50,.24)!important;border-color:rgba(255,160,80,.75)!important}
+html.sand{--bg:#f3ecdf;--fg:#33281a;--card:#fffaf1;--ac:#b4571c;--bd:#d6c8b0;--ro:#f3eadb;--chk:#f6dfc8;--warn:#8a5600;--bbox:#a8642e;--acf:180 87 28;--ach:180 87 28;--acc:#b4571c;--ink:85 60 25;--hd:#8f4a12}
+html.sand body{--gbase:#efe6d6;--gb1:rgba(225,150,70,.22);--gb2:rgba(200,170,110,.20);--gb3:rgba(190,100,60,.13);--gcard:rgba(255,251,243,.90);--gcard2:rgba(255,250,240,.74);--gin:#fffdf8;--glab:#66563f;--gpri:#4a3217;--gprt:#fffaf1;--gopt:#f8f1e4}
+html.sand body header{background:rgba(255,250,240,.76)}
 /* Ustawienia – wybór tła */
 .thm{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
 .chips{display:flex;gap:8px 18px;flex-wrap:wrap;margin:4px 0 10px}.chips label{flex-direction:row;align-items:center;gap:6px;font-size:13px;cursor:pointer}
 .zsel{max-height:340px;overflow:auto}#wres h4{margin-top:18px}table.zw td input.kp{width:62px;padding:3px 6px;font-size:12px}table.zw tr.zsrc td{font-weight:600}
 .thm label{flex-direction:row;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--gline);border-radius:16px;background:var(--gin);cursor:pointer;font-size:13px;color:var(--fg)}
-.thm label:has(input:checked){border-color:var(--ac);box-shadow:0 0 0 3px rgba(74,108,247,.22)}
+.thm label:has(input:checked){border-color:var(--ac);box-shadow:0 0 0 3px rgb(var(--acf)/.22)}
 .thm i{display:inline-block;width:46px;height:30px;border-radius:8px;border:1px solid var(--gline)}
-.thm .sw-d{background:linear-gradient(140deg,#2a2350,#0a0d15 60%,#06303f)}.thm .sw-l{background:linear-gradient(140deg,#ffffff,#e8ecf3 60%,#dfe8f6)}
+.thm .sw-d{background:linear-gradient(140deg,#2a2350,#0a0d15 60%,#06303f)}.thm .sw-n{background:linear-gradient(140deg,#1d4fb0,#061226 60%,#0a4a78)}.thm .sw-g{background:linear-gradient(140deg,#0f7a57,#06140f 60%,#2c4a24)}.thm .sw-r{background:linear-gradient(140deg,#b3213f,#17070b 60%,#5a1a3a)}.thm .sw-s{background:linear-gradient(140deg,#fffaf1,#efe6d6 55%,#dfae7c)}.thm .sw-l{background:linear-gradient(140deg,#ffffff,#e8ecf3 60%,#dfe8f6)}
 /* ---------- marka OSA + ekran powitalny ---------- */
 .brand{display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:.08em}.brand svg{width:44px;height:36px;filter:drop-shadow(0 0 5px rgba(255,196,0,.35))}
 .brand small{font-size:11px;font-weight:500;letter-spacing:0;opacity:.6;margin-left:2px}
@@ -164,8 +176,8 @@ main .t table.bil input.opis{width:calc(260px*var(--ts,1)*var(--tw,1))}main .t t
 main .card.wide{padding-left:18px;padding-right:18px}main .card.wide .t:not(.zsel):not(.bt){max-height:max(380px,calc((100vh - 260px)/var(--mz,1)))}
 .tsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 16px;margin-top:10px}.tsc label:first-child{grid-column:1/-1;max-width:300px}
 /* ---------- Wykresy (charakterystyki czasowo-prądowe) ---------- */
-#s-wy{--w0:#338ced;--w1:#e76624;--w2:#00a888;--w3:#d28e05;--w4:#e24d8b;--w5:#0aac23;--w6:#9887ef;--w7:#eb6263;--wsf:#161b26;--wgm:rgba(255,255,255,.055);--wgM:rgba(255,255,255,.17)}
-html.light #s-wy{--w0:#257de0;--w1:#f47230;--w2:#00b894;--w3:#f2a600;--w4:#ee7fac;--w5:#008a17;--w6:#6a4ce2;--w7:#ec4647;--wsf:#ffffff;--wgm:rgba(30,45,80,.08);--wgM:rgba(30,45,80,.24)}
+#s-wy{--w0:#338ced;--w1:#e76624;--w2:#00a888;--w3:#d28e05;--w4:#e24d8b;--w5:#0aac23;--w6:#9887ef;--w7:#eb6263;--wsf:var(--gopt);--wgm:rgba(255,255,255,.055);--wgM:rgba(255,255,255,.17)}
+html.sand #s-wy{--wsf:#fffdf8!important}html.light #s-wy{--w0:#257de0;--w1:#f47230;--w2:#00b894;--w3:#f2a600;--w4:#ee7fac;--w5:#008a17;--w6:#6a4ce2;--w7:#ec4647;--wsf:#ffffff;--wgm:rgba(30,45,80,.08);--wgM:rgba(30,45,80,.24)}
 #s-wy .c0{--c:var(--w0)}#s-wy .c1{--c:var(--w1)}#s-wy .c2{--c:var(--w2)}#s-wy .c3{--c:var(--w3)}#s-wy .c4{--c:var(--w4)}#s-wy .c5{--c:var(--w5)}#s-wy .c6{--c:var(--w6)}#s-wy .c7{--c:var(--w7)}
 .wybar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:8px}.wybar label{flex:0 1 170px}.wybar label.nr{flex:0 1 96px}.wybar label:has(#wyzw){flex:1 1 260px;max-width:420px}.wybt .b{margin:0 8px 0 0!important}
 #wyleg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 8px;min-height:22px;font-size:12.5px}#wyleg span{display:inline-flex;align-items:center;gap:2px}#wyleg small{opacity:.7;margin-left:6px}
@@ -189,7 +201,10 @@ main .wysl input[type=range]:focus-visible{outline:2px solid var(--ac);border-ra
 <p><b>O</b>bliczenia · <b>S</b>zybkość decyzji · <b>A</b>naliza</p><p class="sub2">Obliczenia elektryczne – instalacje nn, SN, zwarcia</p><div class="skip">kliknij lub naciśnij klawisz, aby pominąć</div></div>
 <script>
 /* motyw (Ustawienia): ustawiany od razu, przed narysowaniem strony */
-try{document.documentElement.classList.toggle('light',localStorage.theme==='light')}catch(e){}
+const THM={dark:['','#161a22'],light:['light','#eef1f6'],navy:['navy','#0d1a30'],green:['green','#10201b'],red:['red','#241015'],sand:['light sand','#f3ecdf']};/* motyw → [klasy <html>, kolor paska okna] */
+function thmSet(v){if(!Object.hasOwn(THM,v))v='dark';const c=document.documentElement.classList;c.remove('light','navy','green','red','sand');THM[v][0].split(' ').filter(x=>x).forEach(x=>c.add(x));
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THM[v][1];return v}
+try{thmSet(localStorage.theme)}catch(e){}
 /* grafika osy: wielokąty odwzorowane z rysunku autora (osa „low-poly”, widok z boku, głową w lewo; współrzędne w pikselach oryginału).
    Wpis: "kolor|x,y x,y …". Skrzydła osobną grupą (.wng – bzyczenie wokół nasady 477,305). Biała obwódka (halo) pod spodem, żeby czarne
    pola były widoczne na ciemnym tle. */
@@ -234,9 +249,13 @@ addEventListener('keydown',function k(){splashEnd();removeEventListener('keydown
 <p><b>Uwaga:</b><br>Program chroniony jest prawami autorskimi.<br>Kopiowanie lub rozpowszechnianie tego programu w jakiejkolwiek formie bez odpowiednich zezwoleń ze strony autora jest zabronione.</p></div></section>
 
 <section class="sec" id="s-set"><div class="card"><h3>Ustawienia</h3>
-<h4>Tło aplikacji</h4>
+<h4>Kolory aplikacji</h4>
 <div class="thm"><label><input type="radio" name="thm" value="dark" onchange="setTheme(this.value)"><i class="sw-d"></i>Ciemne (domyślne)</label>
-<label><input type="radio" name="thm" value="light" onchange="setTheme(this.value)"><i class="sw-l"></i>Jasne</label></div>
+<label><input type="radio" name="thm" value="light" onchange="setTheme(this.value)"><i class="sw-l"></i>Jasne</label>
+<label><input type="radio" name="thm" value="navy" onchange="setTheme(this.value)"><i class="sw-n"></i>Granatowe</label>
+<label><input type="radio" name="thm" value="green" onchange="setTheme(this.value)"><i class="sw-g"></i>Zielone</label>
+<label><input type="radio" name="thm" value="red" onchange="setTheme(this.value)"><i class="sw-r"></i>Czerwone</label>
+<label><input type="radio" name="thm" value="sand" onchange="setTheme(this.value)"><i class="sw-s"></i>Piaskowe</label></div>
 <p class="hint">Wybór jest zapamiętywany w przeglądarce i obowiązuje we wszystkich modułach.</p></div>
 <div class="card"><h3>Wielkość modułów</h3>
 <p class="hint"><b>Stała skala</b> (50–150 %) – powiększa albo zmniejsza cały moduł: formularz, przyciski i tabele. Tabela szersza niż okno ma wtedy dolną belkę przesuwną. <b>Dopasuj do ekranu</b> – formularz w normalnej wielkości (100 %), a tabele program sam zmniejsza tak, aby mieściły się na szerokość okna (najwyżej do 60 %, żeby tekst był czytelny).</p>
@@ -416,9 +435,9 @@ function go(t){const ix=k=>tabs.findIndex(x=>x[0]==k),dir=curTab==null||curTab==
 $('nav').innerHTML='<span id="navind"></span>'+tabs.map(t=>`<button data-t="${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
 addEventListener('resize',()=>navInd(false));
 /* ---------- ustawienia: tło aplikacji (ciemne / jasne) ---------- */
-function setTheme(v){const l=v==='light';document.documentElement.classList.toggle('light',l);try{LS.theme=l?'light':'dark'}catch(e){}
- document.querySelectorAll('input[name=thm]').forEach(r=>r.checked=r.value==(l?'light':'dark'))}
-setTheme(LS.theme==='light'?'light':'dark');
+function setTheme(v){v=thmSet(v);try{LS.theme=v}catch(e){}
+ document.querySelectorAll('input[name=thm]').forEach(r=>r.checked=r.value==v)}
+setTheme(LS.theme);
 /* ---------- ustawienia: wielkość modułów, osobno dla każdego modułu ----------
    TSC[moduł] = 'auto' (dopasowanie do szerokości okna) albo stała skala w %. Stała skala = CSS zoom całej sekcji modułu (--mz = ta sama wartość, do przeliczeń w CSS),
    'auto' = sekcja 100 %, a zmienna --ts na kontenerze każdej tabeli (.t) dobrana do szerokości okna. */
@@ -1940,9 +1959,9 @@ function wySld(d,i,p){const id=`data-i="${i}" data-k="${p.k}"`;
 function wyCard(i){const d=wyCur().d[i],id=`data-i="${i}"`,opt=(L,v)=>L.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('');
  let h=`<div class="wyh"><i class="sw c${i}">${wyBdg(i)}</i><input ${id} data-k="naz" value="${esc(d.naz)}" placeholder="${i<4?'Zabezpieczenie nn '+(i+1):'Zabezpieczenie SN '+(i-3)}" aria-label="Nazwa zabezpieczenia" autocomplete="off"><label class="wyck"><input type="checkbox" ${id} data-k="on"${d.on?' checked':''}>rysuj</label></div>`;
  if(!d.on)return h;
- if(i<4){const L=[...recs.map(r=>['n:'+r.ozn,r]),...brecs.map(r=>['s:'+r.ozn,r])].filter(([,r])=>P(r.s.ir)>0&&(['MCB','MCCB','ACB'].includes(r.s.zab)||r.s.zab=='topik'&&['gG','aM'].includes(chOf(r.s))&&wyIn({typ:'TOP',ch:chOf(r.s)}).includes(P(r.s.ir))));
+ if(i<4){const L0=[...recs.map(r=>['n:'+r.ozn,r]),...brecs.map(r=>['s:'+r.ozn,r])].filter(([,r])=>r.s.zab&&r.s.zab!='-').map(([k,r])=>[k,r,wyImp(r.s,d.typ=='EL')]),LN=L0.length,L=L0.filter(x=>x[2]);
   h+=`<div class="wyr"><label>Typ<select ${id} data-k="typ">${opt(['MCB','TM','EL','ACB','TOP'].map(t=>[t,WYTN[t]]),d.typ)}</select></label>`+(d.typ=='MCB'||d.typ=='TOP'?`<label>Charakt.<select ${id} data-k="ch">${opt((d.typ=='TOP'?['gG','aM']:['B','C','D','MA']).map(x=>[x,x]),d.ch)}</select></label>`:'')+`<label>In [A]<select ${id} data-k="in">${opt(wyIn(d).map(x=>[x,fz(x)]),d.in)}</select></label></div>`+
-   (L.length?`<label class="wyfl">Wczytaj z listy połączeń<select ${id} data-k="src"><option value="">– wybierz –</option>${L.map(([k,r])=>`<option value="${esc(k)}">${esc(r.ozn)} (${esc(r.s.zab)} ${esc(chOf(r.s))} ${esc(r.s.ir)} A)</option>`).join('')}</select></label>`:'')}
+   (L.length?`<label class="wyfl">Wczytaj z listy połączeń<select ${id} data-k="src"><option value="">– wybierz –</option>${L.map(([k,r,m])=>`<option value="${esc(k)}">${esc(r.ozn)} (${esc(r.s.zab)} ${esc(chOf(r.s))} ${esc(r.s.ir)} A${m.def?', brak ch-ki – przyjęto '+m.ch:''})</option>`).join('')}</select></label>`:'')+(LN>L.length?`<p class="hint">Pominięte obwody z listy: ${LN-L.length} (prąd lub charakterystyka spoza zakresu modułu).</p>`:'')}
  else h+=`<div class="wyr"><label>Charakterystyka<select ${id} data-k="typ">${opt(['DT','IDMT'].map(t=>[t,WYTN[t]]),d.typ)}</select></label>`+(d.typ=='IDMT'?`<label>Krzywa IEC<select ${id} data-k="kr">${opt(Object.keys(WYKR).map(k=>[k,WYKR[k][0]]),d.kr)}</select></label>`:'')+'</div>';
  h+=d.typ=='MCB'||d.typ=='TOP'?'<p class="hint">Charakterystyka stała – bez nastaw.'+(d.ch=='aM'?' Wkładka aM nie chroni przed przeciążeniem – poniżej 4 × In charakterystyka nie jest określona.':'')+'</p>':wyPar(d).map(p=>wySld(d,i,p)).join('');return h}
 const wyCardUp=i=>{const e=$('wyd'+i);e.innerHTML=wyCard(i);e.classList.toggle('on',wyCur().d[i].on)};
@@ -1964,9 +1983,14 @@ function wyEdit(e){const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(!k||isNaN(i)
  const p=wyPar(d).find(p=>p.k==k);if(!p)return;let v=t.type=='range'?wyVal(p,+t.value):p.list?+t.value:P(t.value);if(v==null)v=d[k];if(p.r)v=Math.min(p.r[1],Math.max(p.r[0],v));d[k]=v;
  const c=$('wyd'+i);c.querySelectorAll(`[data-k="${k}"]`).forEach(x=>{if(x===t&&x.type=='range')return;x.value=x.type=='range'?wyPos(p,v):x.dataset.t=='num'?fz(v,3):v});
  wyPar(d).forEach(q=>{const n=c.querySelector(`[data-n="${q.k}"]`);if(n&&q.n)n.textContent='= '+q.n()});wyStore();wyDraw()}
-/* zabezpieczenie z listy połączeń: MCCB zostaje elektroniczny, jeśli taki był wybrany */
-function wyFrom(d,key){const r=(key[0]=='n'?recs:brecs).find(r=>r.ozn==key.slice(2));if(!r)return;const s=r.s,ir=P(s.ir),n=P(s.inn);d.typ=s.zab=='MCCB'?(d.typ=='EL'?'EL':'TM'):s.zab=='topik'?'TOP':s.zab;d.naz=s.od||r.ozn;
- if(d.typ=='TOP'){d.ch=chOf(s);d.in=ir;return}const L=WYIN[d.typ];if(d.typ=='MCB'){d.in=wyNear(L,ir);const c=chOf(s);if(WYMG[c])d.ch=c}else{d.in=wyNear(L,Math.max(n||0,ir));d.ir=Math.round(ir/d.in*1000)/1000}}
+/* zabezpieczenie z listy połączeń → {typ,ch,in,ir,def} albo null, gdy prądu nie da się dokładnie odwzorować (np. MCB 472 A).
+   MCCB: termomagnetyczny do 800 A, powyżej (albo gdy taki był wybrany) elektroniczny; def = charakterystyki brak na liście – przyjęta gG / C */
+function wyImp(s,el){const ir=P(s.ir),n=P(s.inn)||0,c=chOf(s);if(!(ir>0))return null;
+ if(s.zab=='MCB'){if(c&&!WYMG[c])return null;return WYIN.MCB.includes(ir)?{typ:'MCB',ch:c||'C',in:ir,ir:1,def:!c}:null}
+ if(s.zab=='topik'){if(c&&c!='gG'&&c!='aM')return null;const ch=c||'gG';return wyIn({typ:'TOP',ch}).includes(ir)?{typ:'TOP',ch,in:ir,ir:1,def:!c}:null}
+ if(s.zab!='MCCB'&&s.zab!='ACB')return null;
+ for(const typ of s.zab=='ACB'?['ACB']:el?['EL','TM']:['TM','EL']){const L=WYIN[typ].filter(x=>x>=ir&&ir/x>=(typ=='TM'?.7:.4));if(L.length){const N=L.find(x=>x>=n)||L[0];return{typ,in:N,ir:+(ir/N).toFixed(6)}}}return null}
+function wyFrom(d,key){const r=(key[0]=='n'?recs:brecs).find(r=>r.ozn==key.slice(2)),m=r&&wyImp(r.s,d.typ=='EL');if(!m)return;const{def,...v}=m;Object.assign(d,v,{naz:r.s.od||r.ozn})}
 function wyHead(e){const t=e.target,w=wyCur(),c=e.type=='change';
  if(t.id=='wysel'){if(c){wyi=+t.value;wyShow()}return}
  if(t.id=='wyzw'){const x=c&&WYZ[t.value];if(!x)return;const s=v=>v==null?'':fz(v,3);w.ik.nn={a:s(x.a),b:s(x.c==null?null:x.c*Math.sqrt(3)/2),c:s(x.c)};wyStore();['a','b','c'].forEach(k=>$('wyk_nn'+k).value=w.ik.nn[k]);wyDraw();return}
