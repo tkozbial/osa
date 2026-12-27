@@ -1,8 +1,8 @@
 /* OSA – service worker aplikacji instalowanej z przeglądarki (PWA).
    Trzyma kopię programu w pamięci przeglądarki → program działa bez internetu.
-   Wersja (2026.12.27.0045 podstawiane przez build) jest w nazwie pamięci: nowa wersja na serwerze = zmieniony sw.js →
+   Wersja (2026.12.27.1616 podstawiane przez build) jest w nazwie pamięci: nowa wersja na serwerze = zmieniony sw.js →
    przeglądarka instaluje go w tle; strona pokazuje „Dostępna nowa wersja – Uruchom ponownie” i wysyła 'skip'. */
-const V = '2026.12.27.0045', C = 'osa-' + V;
+const V = '2026.12.27.1616', C = 'osa-' + V;
 const FILES = ['./', './index.html', './data/Dane_bazowe.xlsx', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
 
 self.addEventListener('install', e => {
